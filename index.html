@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Серёжи 💜</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+cursor:none;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(180deg,#12091c,#3f2368,#7c5cc2);
+overflow-x:hidden;
+color:white;
+min-height:100vh;
+text-align:center;
+position:relative;
+}
+
+/* КУРСОР СЕРДЕЧКО */
+
+.cursor-heart{
+position:fixed;
+font-size:20px;
+pointer-events:none;
+z-index:9999;
+transform:translate(-50%,-50%);
+}
+
+/* ПАДАЮЩИЕ СЕРДЦА */
+
+.bg-heart{
+position:fixed;
+top:-20px;
+color:white;
+opacity:0.7;
+pointer-events:none;
+animation:fall linear forwards;
+z-index:1;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+/* ОСНОВА */
+
+.container{
+position:relative;
+z-index:2;
+width:90%;
+max-width:760px;
+margin:40px auto;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+padding:40px 25px;
+border-radius:30px;
+box-shadow:0 0 25px rgba(255,255,255,0.1);
+}
+
+/* КОНВЕРТ */
+
+#envelopeScreen{
+animation:fadeIn 2s ease;
+}
+
+.envelope-box{
+margin-top:40px;
+position:relative;
+width:220px;
+height:150px;
+margin-left:auto;
+margin-right:auto;
+cursor:pointer;
+transition:0.5s;
+}
+
+.envelope-box:hover{
+transform:scale(1.05);
+}
+
+.envelope{
+position:absolute;
+width:100%;
+height:100%;
+background:#f3dfff;
+border-radius:10px;
+overflow:hidden;
+}
+
+.envelope:before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#e2c8ff;
+clip-path:polygon(0 0,50% 50%,100% 0);
+z-index:2;
+transition:1s;
+transform-origin:top;
+}
+
+.envelope.open:before{
+transform:rotateX(180deg);
+}
+
+.letter{
+position:absolute;
+width:90%;
+height:120px;
+background:white;
+left:5%;
+top:15px;
+border-radius:10px;
+transition:1s;
+z-index:1;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#7c5cc2;
+font-size:22px;
+font-weight:bold;
+}
+
+.envelope.open .letter{
+transform:translateY(-80px);
+}
+
+/* АНИМАЦИИ */
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.hidden{
+display:none;
+}
+
+.show{
+animation:fadeIn 2s ease;
+}
+
+/* ТЕКСТ */
+
+.typing{
+white-space:pre-line;
+line-height:2;
+font-size:21px;
+margin-top:20px;
+}
+
+.cursor{
+animation:blink 0.7s infinite;
+}
+
+@keyframes blink{
+50%{
+opacity:0;
+}
+}
+
+/* ФОТО */
+
+img{
+width:260px;
+border-radius:20px;
+margin-top:35px;
+box-shadow:0 0 25px rgba(255,255,255,0.2);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0px);}
+}
+
+/* КНОПКИ */
+
+button{
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#5f38a5;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* СЧЕТЧИК */
+
+.counter{
+margin-top:40px;
+font-size:24px;
+line-height:1.8;
+}
+
+/* ТЕКСТ КНОПОК */
+
+.memory-text{
+margin-top:25px;
+font-size:22px;
+line-height:1.8;
+min-height:120px;
+animation:fadeIn 1s ease;
+}
+
+/* ИГРА */
+
+.game{
+margin-top:60px;
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:25px;
+}
+
+#gameArea{
+position:relative;
+height:400px;
+overflow:hidden;
+background:rgba(255,255,255,0.05);
+border-radius:20px;
+margin-top:20px;
+}
+
+.catch-heart{
+position:absolute;
+font-size:35px;
+cursor:pointer;
+animation:drop 5s linear forwards;
+}
+
+@keyframes drop{
+to{
+transform:translateY(420px);
+opacity:0;
+}
+}
+
+.score{
+font-size:24px;
+margin-top:15px;
+}
+
+/* ФИНАЛ */
+
+.final{
+margin-top:70px;
+font-size:34px;
+line-height:2;
+opacity:0;
+transition:3s;
+}
+
+.final.show{
+opacity:1;
+}
+
+.footer{
+margin-top:50px;
+padding-bottom:20px;
+font-size:18px;
+opacity:0.85;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor-heart" id="cursorHeart">💜</div>
+
+<div class="container">
+
+<!-- КОНВЕРТ -->
+
+<div id="envelopeScreen">
+
+<h1>Для Серёжи 💜</h1>
+
+<p style="font-size:22px;margin-top:15px;">
+тебе письмо...
+</p>
+
+<div class="envelope-box" id="envelopeBox">
+
+<div class="envelope" id="envelope">
+
+<div class="letter">
+открой меня 💌
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+
+<div id="content" class="hidden">
+
+<h1>С днём рождения 💜</h1>
+
+<div class="typing">
+<span id="typing"></span><span class="cursor">|</span>
+</div>
+
+<div class="counter">
+Мы вместе уже 💜
+<div id="counter"></div>
+</div>
+
+<img src="photo.jpg">
+
+<div style="margin-top:50px;">
+
+<button onclick="showText(0)">
+наше знакомство ✨
+</button>
+
+<button onclick="showText(1)">
+за что я люблю тебя 💜
+</button>
+
+<button onclick="showText(2)">
+что я чувствую 💫
+</button>
+
+</div>
+
+<div class="memory-text" id="memoryText"></div>
+
+<!-- ИГРА -->
+
+<div class="game">
+
+<h2>
+поймай сердечки 💜
+</h2>
+
+<p style="margin-top:10px;">
+поймай 10 сердечек ✨
+</p>
+
+<div class="score">
+Сердечки: <span id="score">0</span>/10
+</div>
+
+<div id="gameArea"></div>
+
+<div id="gameMessage" style="margin-top:20px;font-size:28px;"></div>
+
+</div>
+
+<div class="final" id="finalText">
+
+мой первый.<br>
+мой последний 💜
+
+</div>
+
+<div class="footer">
+
+с днём рождения, мой любимый 😘<br><br>
+
+28.05.2026 😊
+
+</div>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* КУРСОР */
+
+document.addEventListener("mousemove", function(e){
+
+const cursor = document.getElementById("cursorHeart");
+
+cursor.style.left = e.clientX + "px";
+cursor.style.top = e.clientY + "px";
+
+});
+
+/* ПАДАЮЩИЕ СЕРДЦА */
+
+function createBgHeart(){
+
+const heart = document.createElement("div");
+
+heart.classList.add("bg-heart");
+
+heart.innerHTML = "♡";
+
+heart.style.left = Math.random()*window.innerWidth + "px";
+
+heart.style.fontSize = (Math.random()*20+15) + "px";
+
+heart.style.animationDuration = (Math.random()*5+5) + "s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createBgHeart,300);
+
+/* ОТКРЫТИЕ КОНВЕРТА */
+
+document.getElementById("envelopeBox").addEventListener("click", function(){
+
+document.getElementById("envelope").classList.add("open");
+
+setTimeout(()=>{
+
+document.getElementById("envelopeScreen").style.display = "none";
+
+document.getElementById("content").classList.remove("hidden");
+
+document.getElementById("content").classList.add("show");
+
+document.getElementById("music").play();
+
+typeText();
+
+startCounter();
+
+setTimeout(()=>{
+document.getElementById("finalText").classList.add("show");
+},20000);
+
+},1200);
+
+});
+
+/* ТЕКСТ */
+
+const text = `
+С днём рождения, Серёжа 💜
+
+Сегодня тебе исполняется 24.
+
+Мы вместе с 08.08.2020.
+С наших 18 лет.
+
+Одна из самых лучших вещей, которая случилась со мной -
+это ты.
+
+За это время было столько всего:
+счастливые и грустные моменты,
+сложности,
+переживания,
+смех,
+поддержка,
+воспоминания.
+Которые навсегда останутся в наших сердцах.
+
+Я все также, смотрю на тебя с любовью, 
+как и в день нашего с тобой начала.
+
+Спасибо тебе за то, что ты взрослеешь рядом со мной.
+За твою заботу,
+За твоё терпение,
+За все моменты,
+в которых я чувствую себя счастливой и любимой рядом с тобой.
+
+Ты стал для меня не просто любимым человеком,
+а частью моей души,
+моим спокойствием,
+моим счастьем
+и моим домом 💜
+
+Я хочу,
+чтобы впереди у тебя было как можно больше поводов улыбаться,
+чтобы все твои мечты сбывались,
+а рядом всегда были люди,
+которые любят тебя так же сильно,
+как люблю тебя я.
+
+И в твой день рождения
+я хочу пожелать тебе самого главного -
+быть счастливым.
+По-настоящему счастливым ✨
+
+Я тебя очень сильно люблю,
+C днём рождения, мой сероглазик 💜
+`;
+
+let i = 0;
+
+function typeText(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML += text.charAt(i);
+
+i++;
+
+setTimeout(typeText,75);
+
+}
+
+}
+
+/* СЧЕТЧИК */
+
+function startCounter(){
+
+const startDate = new Date("2020-08-08");
+
+setInterval(()=>{
+
+const now = new Date();
+
+const diff = now - startDate;
+
+const days = Math.floor(diff/(1000*60*60*24));
+
+const years = Math.floor(days/365);
+
+const remain = days % 365;
+
+document.getElementById("counter").innerHTML =
+years + " года • " + remain + " дней";
+
+},1000);
+
+}
+
+/* КНОПКИ */
+
+const texts = [
+
+"08.08.2020 — день, который изменил мою жизнь навсегда 💜",
+
+`Я люблю твою улыбку.
+Твои глаза.
+Твой голос.
+Твои объятия.
+Твою заботу.
+Твоё тепло.
+Твою доброту.
+Твоё терпение.
+Твои шутки.
+Твой смех.
+То, как ты смотришь на меня.
+То, как рядом с тобой спокойно.
+
+Я люблю абсолютно каждую твою единичку.
+Каждую мелочь,
+которая делает тебя именно тобой 💜
+
+И мне кажется,
+что даже миллионами слов невозможно описать,
+как сильно я тебя люблю ✨`,
+
+"мой дом 💜"
+
+];
+
+function showText(index){
+
+document.getElementById("memoryText").innerHTML = texts[index];
+
+}
+
+/* ИГРА */
+
+let score = 0;
+
+function createGameHeart(){
+
+if(score >= 10){
+return;
+}
+
+const heart = document.createElement("div");
+
+heart.classList.add("catch-heart");
+
+heart.innerHTML = "♡";
+
+heart.style.left = Math.random()*90 + "%";
+
+document.getElementById("gameArea").appendChild(heart);
+
+heart.onclick = function(){
+
+heart.remove();
+
+score++;
+
+document.getElementById("score").innerHTML = score;
+
+if(score >= 10){
+
+document.getElementById("gameMessage").innerHTML =
+"ты поймал моё сердце 💜";
+
+}
+
+};
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+}
+
+setInterval(createGameHeart,900);
+
+</script>
+
+</body>
+</html>
